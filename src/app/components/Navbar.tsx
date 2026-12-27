@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { Menu, X } from "lucide-react";
+import { ConferencesMenu } from "./ConferencesMenu";
+import { summits } from "../data/summits";
 
 function YouTubeIcon({ size = 28 }: { size?: number }) {
   return <img src="/youtube.png" alt="YouTube" width={size} height={size} style={{ display: "block", objectFit: "contain" }} />;
@@ -7,17 +10,16 @@ function YouTubeIcon({ size = 28 }: { size?: number }) {
 
 const YOUTUBE_LINK = "https://youtube.com/@theproductstreet?si=-5p58v__NIiE_GE-";
 
-const navLinks = [
-  { label: "Highlights", id: "sessions" },
-  { label: "Past Summits", id: "past-events" },
-];
-
-function scrollTo(id: string) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth" });
+interface NavbarProps {
+  /** Sections of the current page to link to. */
+  links: { label: string; id: string }[];
+  /** Height of anything fixed above the bar (the announcement ribbon). */
+  offsetTop?: number;
 }
 
-export function Navbar() {
+export function Navbar({ links, offsetTop = 0 }: NavbarProps) {
+  const navigate = useNavigate();
+  const goTo = (id: string) => navigate({ hash: id }, { replace: true });
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -38,7 +40,7 @@ export function Navbar() {
       <nav
         style={{
           position: "fixed",
-          top: 38,
+          top: offsetTop,
           left: 0,
           right: 0,
           zIndex: 100,
@@ -60,16 +62,18 @@ export function Navbar() {
           }}
         >
           {/* Logo */}
-          <img
-            src="/logo.png"
-            alt="The Product Street"
-            style={{
-              height: 46,
-              width: "auto",
-              objectFit: "contain",
-              display: "block",
-            }}
-          />
+          <Link to="/" aria-label="The Product Street home" style={{ display: "block" }}>
+            <img
+              src="/logo.png"
+              alt="The Product Street"
+              style={{
+                height: 46,
+                width: "auto",
+                objectFit: "contain",
+                display: "block",
+              }}
+            />
+          </Link>
 
           {/* Right side */}
           <div style={{ display: "flex", alignItems: "center", gap: 32 }}>
@@ -78,10 +82,11 @@ export function Navbar() {
               className="nav-links-desktop"
               style={{ display: "flex", alignItems: "center", gap: 28 }}
             >
-              {navLinks.map(link => (
+              <ConferencesMenu />
+              {links.map(link => (
                 <button
                   key={link.id}
-                  onClick={() => scrollTo(link.id)}
+                  onClick={() => goTo(link.id)}
                   style={{
                     background: "none",
                     border: "none",
@@ -149,16 +154,30 @@ export function Navbar() {
           className="nav-mobile-drawer"
           style={{
             overflow: "hidden",
-            maxHeight: menuOpen ? 300 : 0,
-            transition: "max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+            maxHeight: menuOpen ? 440 : 0,
+            visibility: menuOpen ? "visible" : "hidden",
+            transition: "max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s",
             borderTop: menuOpen ? "1px solid rgba(244,243,239,0.06)" : "none",
           }}
         >
           <div style={{ padding: "24px 40px 32px" }}>
-            {navLinks.map((link, i, arr) => (
+            <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 10, fontWeight: 600, color: "#f6584b", letterSpacing: "0.25em", textTransform: "uppercase", margin: "0 0 4px" }}>
+              Conferences
+            </p>
+            {summits.map(s => (
+              <Link
+                key={s.path}
+                to={s.path}
+                onClick={() => setMenuOpen(false)}
+                style={{ display: "block", padding: "12px 0 16px", borderBottom: "1px solid rgba(244,243,239,0.05)", fontFamily: "Poppins, sans-serif", fontSize: 14, fontWeight: 600, color: "#f4f3ef", textDecoration: "none" }}
+              >
+                {s.name}
+              </Link>
+            ))}
+            {links.map((link, i, arr) => (
               <button
                 key={link.id}
-                onClick={() => { scrollTo(link.id); setMenuOpen(false); }}
+                onClick={() => { goTo(link.id); setMenuOpen(false); }}
                 style={{
                   display: "block",
                   width: "100%",
