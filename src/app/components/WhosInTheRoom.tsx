@@ -1,4 +1,5 @@
 import { people, roomQuote, type Person } from "../data/people";
+import { attendeeCompanies } from "../data/companies";
 import { SectionHeading } from "./SectionHeading";
 
 function PersonCard({ person }: { person: Person }) {
@@ -25,6 +26,13 @@ export function WhosInTheRoom() {
           <SectionHeading>Who's in <span style={{ color: "#f6584b" }}>the Room</span></SectionHeading>
         </div>
 
+        <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <p className="company-label">People in our rooms have come from</p>
+          <ul className="company-strip">
+            {attendeeCompanies.map(c => <li key={c}>{c}</li>)}
+          </ul>
+        </div>
+
         <ul className="person-grid">
           {people.map(p => <PersonCard key={`${p.role}-${p.company}`} person={p} />)}
         </ul>
@@ -40,6 +48,9 @@ export function WhosInTheRoom() {
       </div>
 
       <style>{`
+        .company-label { font-family: Poppins, sans-serif; font-size: 11px; font-weight: 600; color: #f4f3ef; opacity: 0.45; letter-spacing: 0.25em; text-transform: uppercase; margin: 0 0 20px; }
+        .company-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; list-style: none; max-width: 940px; margin: 0 auto; padding: 0; }
+        .company-strip li { font-family: Montserrat, sans-serif; font-size: clamp(15px, 1.8vw, 21px); font-weight: 800; letter-spacing: -0.01em; color: #f4f3ef; opacity: 0.7; white-space: nowrap; }
         .person-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; list-style: none; margin: 0; padding: 0; }
         .person-card {
           width: calc((100% - 64px) / 5);

@@ -36,7 +36,7 @@ const socials = [
   },
 ];
 
-export function Footer({ variant }: { variant: "home" | "summit" }) {
+export function Footer({ variant, hasEvents = false }: { variant: "home" | "summit"; hasEvents?: boolean }) {
   const navigate = useNavigate();
   const [showTerms, setShowTerms] = useState(false);
   const [showHost, setShowHost] = useState(false);
@@ -194,7 +194,7 @@ export function Footer({ variant }: { variant: "home" | "summit" }) {
             Quick Links
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {navLinks[variant].map((link) => (
+            {navLinks[variant].filter((link) => link.id !== "events" || hasEvents).map((link) => (
               <button
                 key={link.id}
                 onClick={() => navigate({ hash: link.id }, { replace: true })}
