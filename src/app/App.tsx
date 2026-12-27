@@ -1,17 +1,9 @@
 import "./components/styles/fonts.css";
-import { AnnouncementBar } from "./components/AnnouncementBar";
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { Sessions } from "./components/Sessions";
-import { FoodPartners } from "./components/FoodPartners";
-import { Theme } from "./components/Theme";
-import { Partners } from "./components/Partners";
-import { PastEvents } from "./components/PastEvents";
-import { Organizer } from "./components/Organizer";
-import { PodcastStills } from "./components/PodcastSkills";
-import { Sponsor } from "./components/Sponsor";
-import { Footer } from "./components/Footer";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { ScrollManager } from "./components/ScrollManager";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { Home } from "./pages/Home";
+import { ProductVelocity2026 } from "./pages/ProductVelocity2026";
 
 export default function App() {
   return (
@@ -154,19 +146,15 @@ export default function App() {
         }
       `}</style>
 
-      <AnnouncementBar />
-      <Navbar />
-      <Hero />
-      <Sessions />
-      <FoodPartners />
-      <Theme />
-      <Partners />
-      <PastEvents />
-      {/* <Organizer /> — content moved to HostModal, triggered from footer */}
-      <PodcastStills />
-      {/* <Sponsor /> */}
-      <Footer />
-      <ScrollToTop />
+      <BrowserRouter>
+        <ScrollManager />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/summits/product-velocity-2026" element={<ProductVelocity2026 />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <ScrollToTop />
+      </BrowserRouter>
     </div>
   );
 }

@@ -1,20 +1,22 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { Youtube, Linkedin, Instagram, ArrowUpRight } from "lucide-react";
 import { TermsModal } from "./TermsModal";
 import { HostModal } from "./HostModal";
 
-const scrollTo = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+const navLinks = {
+  home: [
+    { label: "Upcoming Events", id: "events" },
+    { label: "Conferences", id: "conferences" },
+    { label: "Past Summits", id: "past-events" },
+    { label: "The Show", id: "podcast" },
+  ],
+  summit: [
+    { label: "Theme", id: "theme" },
+    { label: "Highlights", id: "sessions" },
+    { label: "F&B Partners", id: "food-partners" },
+  ],
 };
-
-const navLinks = [
-  { label: "Theme", id: "theme" },
-  { label: "Agenda", id: "agenda" },
-  { label: "Speakers", id: "speakers" },
-  { label: "Past Summits", id: "past-events" },
-  { label: "Tickets", id: "tickets" },
-  { label: "Become a Sponsor", id: "sponsor" },
-];
 
 const socials = [
   {
@@ -34,7 +36,8 @@ const socials = [
   },
 ];
 
-export function Footer() {
+export function Footer({ variant }: { variant: "home" | "summit" }) {
+  const navigate = useNavigate();
   const [showTerms, setShowTerms] = useState(false);
   const [showHost, setShowHost] = useState(false);
 
@@ -46,91 +49,93 @@ export function Footer() {
       }}
     >
       {/* Big CTA strip */}
-      <div
-        className="footer-cta-strip"
-        style={{
-          borderBottom: "1px solid rgba(244,243,239,0.06)",
-          padding: "64px 40px",
-        }}
-      >
+      {variant === "summit" && (
         <div
+          className="footer-cta-strip"
           style={{
-            maxWidth: 1280,
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 32,
+            borderBottom: "1px solid rgba(244,243,239,0.06)",
+            padding: "64px 40px",
           }}
         >
-          <div>
-            <p
-              style={{
-                fontFamily: "Poppins, sans-serif",
-                fontSize: 11,
-                fontWeight: 600,
-                color: "#f6584b",
-                letterSpacing: "0.25em",
-                textTransform: "uppercase",
-                marginBottom: 12,
-              }}
-            >
-              July 4, 2026 · T HUB, Hyderabad
-            </p>
-            <h2
-              style={{
-                fontFamily: "Montserrat, sans-serif",
-                fontSize: "clamp(28px, 4vw, 52px)",
-                fontWeight: 900,
-                color: "#f4f3ef",
-                letterSpacing: "-0.03em",
-                lineHeight: 1.05,
-              }}
-            >
-              The Product Velocity Summit.<br />
-              <span style={{ opacity: 0.35 }}>Are you in the room?</span>
-            </h2>
-          </div>
-
-          {/* TODO: replace href with real Razorpay Payment Link */}
-          <a
-            href="https://rzp.io/rzp/theproductstreet"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-shine"
+          <div
             style={{
-              display: "inline-flex",
+              maxWidth: 1280,
+              margin: "0 auto",
+              display: "flex",
               alignItems: "center",
-              gap: 10,
-              fontFamily: "Poppins, sans-serif",
-              fontSize: 13,
-              fontWeight: 700,
-              color: "#000",
-              background: "#f6584b",
-              padding: "16px 32px",
-              textDecoration: "none",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              transition: "all 0.2s ease",
-              flexShrink: 0,
-              position: "relative",
-              overflow: "hidden",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = "#f4f3ef";
-              e.currentTarget.style.color = "#000";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = "#f6584b";
-              e.currentTarget.style.color = "#000";
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 32,
             }}
           >
-            Get Tickets
-            <ArrowUpRight size={15} />
-          </a>
+            <div>
+              <p
+                style={{
+                  fontFamily: "Poppins, sans-serif",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  color: "#f6584b",
+                  letterSpacing: "0.25em",
+                  textTransform: "uppercase",
+                  marginBottom: 12,
+                }}
+              >
+                July 4, 2026 · T HUB, Hyderabad
+              </p>
+              <h2
+                style={{
+                  fontFamily: "Montserrat, sans-serif",
+                  fontSize: "clamp(28px, 4vw, 52px)",
+                  fontWeight: 900,
+                  color: "#f4f3ef",
+                  letterSpacing: "-0.03em",
+                  lineHeight: 1.05,
+                }}
+              >
+                The Product Velocity Summit.<br />
+                <span style={{ opacity: 0.35 }}>Are you in the room?</span>
+              </h2>
+            </div>
+
+            {/* TODO: replace href with real Razorpay Payment Link */}
+            <a
+              href="https://rzp.io/rzp/theproductstreet"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 10,
+                fontFamily: "Poppins, sans-serif",
+                fontSize: 13,
+                fontWeight: 700,
+                color: "#000",
+                background: "#f6584b",
+                padding: "16px 32px",
+                textDecoration: "none",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                transition: "all 0.2s ease",
+                flexShrink: 0,
+                position: "relative",
+                overflow: "hidden",
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = "#f4f3ef";
+                e.currentTarget.style.color = "#000";
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = "#f6584b";
+                e.currentTarget.style.color = "#000";
+              }}
+            >
+              Get Tickets
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main footer */}
       <div
@@ -189,10 +194,10 @@ export function Footer() {
             Quick Links
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            {navLinks.map((link) => (
+            {navLinks[variant].map((link) => (
               <button
                 key={link.id}
-                onClick={() => scrollTo(link.id)}
+                onClick={() => navigate({ hash: link.id }, { replace: true })}
                 style={{
                   fontFamily: "Poppins, sans-serif",
                   fontSize: 13,

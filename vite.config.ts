@@ -13,5 +13,14 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      // One HTML file per route that needs its own link preview and search metadata.
+      input: {
+        home: path.resolve(__dirname, 'index.html'),
+        productVelocity2026: path.resolve(__dirname, 'summits/product-velocity-2026/index.html'),
+      },
+    },
+  },
   assetsInclude: ['**/*.svg', '**/*.csv'],
 })
