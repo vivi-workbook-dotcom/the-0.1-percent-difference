@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { EcosystemHero } from "../components/EcosystemHero";
 import { UpcomingEvents } from "../components/UpcomingEvents";
+import { Formats } from "../components/Formats";
+import { WhosInTheRoom } from "../components/WhosInTheRoom";
 import { Conferences } from "../components/Conferences";
 import { PastEvents } from "../components/PastEvents";
 import { PodcastStills } from "../components/PodcastSkills";
@@ -24,6 +26,8 @@ export function Home() {
       />
       <EcosystemHero />
       <UpcomingEvents />
+      <Formats />
+      <WhosInTheRoom />
       <Conferences />
       <PastEvents />
       <PodcastStills />
