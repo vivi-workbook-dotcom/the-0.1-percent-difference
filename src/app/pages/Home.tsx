@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { EcosystemHero } from "../components/EcosystemHero";
+import { UpcomingEvents } from "../components/UpcomingEvents";
 import { Conferences } from "../components/Conferences";
 import { PastEvents } from "../components/PastEvents";
 import { PodcastStills } from "../components/PodcastSkills";
@@ -16,11 +17,13 @@ export function Home() {
     <>
       <Navbar
         links={[
+          { label: "Events", id: "events" },
           { label: "Past Summits", id: "past-events" },
           { label: "The Show", id: "podcast" },
         ]}
       />
       <EcosystemHero />
+      <UpcomingEvents />
       <Conferences />
       <PastEvents />
       <PodcastStills />

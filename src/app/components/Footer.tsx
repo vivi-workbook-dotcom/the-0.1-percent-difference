@@ -6,6 +6,7 @@ import { HostModal } from "./HostModal";
 
 const navLinks = {
   home: [
+    { label: "Upcoming Events", id: "events" },
     { label: "Conferences", id: "conferences" },
     { label: "Past Summits", id: "past-events" },
     { label: "The Show", id: "podcast" },
