@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { luma } from "../data/luma";
 
 // Listed left column first, then right. Widths stay well under the source size so photos stay sharp.
 const photos = {
@@ -48,7 +49,7 @@ function PhotoColumn({ side }: { side: keyof typeof photos }) {
   );
 }
 
-export function EcosystemHero() {
+export function EcosystemHero({ hasEvents }: { hasEvents: boolean }) {
   return (
     <section className="hero-section bento-hero">
       <div className="bento-layout">
@@ -75,10 +76,17 @@ export function EcosystemHero() {
           </p>
 
           <div className="bento-ctas">
-            <a href="#events" className="btn-shine" style={{ ...cta, color: "#000", background: "#f6584b" }}>
-              Upcoming Events
-              <ArrowDown size={14} />
-            </a>
+            {hasEvents ? (
+              <a href="#events" className="btn-shine" style={{ ...cta, color: "#000", background: "#f6584b" }}>
+                Upcoming Events
+                <ArrowDown size={14} />
+              </a>
+            ) : (
+              <a href={luma.calendarUrl} target="_blank" rel="noopener noreferrer" className="btn-shine" style={{ ...cta, color: "#000", background: "#f6584b" }}>
+                Follow us on Luma
+                <ArrowUpRight size={14} />
+              </a>
+            )}
             <Link to="/summits/product-velocity-2026" style={{ ...cta, color: "#f4f3ef", border: "1px solid rgba(244,243,239,0.2)" }}>
               Explore Summits
               <ArrowUpRight size={14} />

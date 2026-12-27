@@ -1,7 +1,13 @@
+import { useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { luma } from "../data/luma";
 
 export function UpcomingEvents() {
+  // This section appears after the page loads, so handle a direct link to /#events here.
+  useEffect(() => {
+    if (window.location.hash === "#events") document.getElementById("events")?.scrollIntoView();
+  }, []);
+
   return (
     <section
       id="events"
