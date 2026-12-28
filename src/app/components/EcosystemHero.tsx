@@ -7,7 +7,7 @@ import { luma } from "../data/luma";
 const photos = {
   left: [
     { src: "/hero/meetup-booth.jpg", alt: "Attendees posing with a The Product Street photo frame", width: 300, ratio: "4 / 3", rotate: -3, align: "flex-start" },
-    { src: "/hero/dinner.jpg", alt: "Community dinner around a long table", width: 240, ratio: "1 / 1", rotate: 2, align: "flex-end" },
+    { src: "/hero/workshop-table.jpg", alt: "Workshop discussion around a table", width: 300, ratio: "3 / 2", rotate: 2, align: "flex-end" },
   ],
   right: [
     { src: "/hero/fireside.jpg", alt: "Fireside chat on stage", width: 260, ratio: "3 / 2", rotate: 2, align: "flex-end" },
