@@ -15,7 +15,7 @@ export interface Person {
 export const people: Person[] = [
   { name: "Deepak Menon", role: "VP, Product Experiences", company: "Microsoft", photo: "/speaker-deepak.jpg", tag: "Summit", featured: true },
   { name: "Sanjay Mandava", role: "2x Y Combinator founder", company: "Landeed", photo: "/speaker-sanjay.png", tag: "Summit", featured: true, yc: true },
-  { name: "Joe Kleinwaechter", role: "VP, Human Experience", company: "ADP", featured: true },
+  { name: "Joe Kleinwaechter", role: "Vice President", company: "ADP", photo: "/speaker-joe.jpg", featured: true },
   { name: "Mahuya Ghosh", role: "Director, Product Line Manager", company: "Dell Technologies", photo: "/speaker-mahuya.png", photoPosition: "center 20%", tag: "Summit" },
   { role: "VP", company: "Dell" },
   { name: "Saurav Basu", role: "Head of AI Labs", company: "ADP", photo: "/speaker-saurav.png", tag: "Summit" },
