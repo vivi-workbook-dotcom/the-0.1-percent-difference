@@ -82,7 +82,7 @@ export function WhosInTheRoom() {
         .featured .person-photo { width: 176px; height: 176px; margin-bottom: 22px; }
         .featured .person-photo span { font-size: 56px; }
         .featured h3 { font-size: 22px; }
-        .featured p { font-size: 14px; opacity: 0.75; }
+        .featured p { font-size: 14px; opacity: 1; color: rgba(244,243,239,0.75); }
         @media (max-width: 767px) { .person-card.featured { width: 100%; } }
         @media (max-width: 1023px) { .person-card { width: calc((100% - 32px) / 3); } }
         @media (max-width: 640px) { .person-card { width: calc((100% - 16px) / 2); } }
