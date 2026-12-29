@@ -77,8 +77,7 @@ export function ConferencesMenu() {
         >
           {summits.map(s => (
             <Link key={s.path} to={s.path} className="conference-item" onClick={() => setOpen(false)}>
-              <span style={{ fontSize: 13, fontWeight: 600 }}>{s.name}</span>
-              <span style={{ fontSize: 11, opacity: 0.45 }}>{s.date} · {s.venue}</span>
+              {s.name}
             </Link>
           ))}
         </div>
@@ -87,8 +86,9 @@ export function ConferencesMenu() {
       <style>{`
         .conference-item {
           display: flex;
-          flex-direction: column;
-          gap: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          white-space: nowrap;
           padding: 12px 14px;
           font-family: Poppins, sans-serif;
           color: #f4f3ef;

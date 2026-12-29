@@ -20,13 +20,7 @@ export function Home() {
 
   return (
     <>
-      <Navbar
-        links={[
-          ...(hasEvents ? [{ label: "Events", id: "events" }] : []),
-          { label: "Past Summits", id: "past-events" },
-          { label: "The Show", id: "podcast" },
-        ]}
-      />
+      <Navbar />
       <EcosystemHero hasEvents={hasEvents} />
       {hasEvents && <UpcomingEvents />}
       <Formats />
