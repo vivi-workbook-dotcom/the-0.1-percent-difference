@@ -19,6 +19,7 @@ export default defineConfig({
       input: {
         home: path.resolve(__dirname, 'index.html'),
         productVelocity2026: path.resolve(__dirname, 'summits/product-velocity-2026/index.html'),
+        partner: path.resolve(__dirname, 'partner/index.html'),
       },
     },
   },

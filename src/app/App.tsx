@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { ScrollManager } from "./components/ScrollManager";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { Home } from "./pages/Home";
+import { Partner } from "./pages/Partner";
 import { ProductVelocity2026 } from "./pages/ProductVelocity2026";
 
 export default function App() {
@@ -151,6 +152,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/summits/product-velocity-2026" element={<ProductVelocity2026 />} />
+          <Route path="/partner" element={<Partner />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <ScrollToTop />

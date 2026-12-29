@@ -68,7 +68,7 @@ export function UpcomingEvents() {
               title="The Product Street events on Luma"
               loading="lazy"
               allow="fullscreen; payment"
-              style={{ display: "block", width: "100%", height: 600, border: 0 }}
+              style={{ display: "block", width: "100%", height: 320, border: 0 }}
             />
           ) : (
             <p style={{ fontFamily: "Poppins, sans-serif", fontSize: 14, color: "#f4f3ef", opacity: 0.45, textAlign: "center", padding: "80px 24px", margin: 0 }}>
