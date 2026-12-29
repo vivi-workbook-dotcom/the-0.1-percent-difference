@@ -39,18 +39,19 @@ function place(key: string) {
 }
 
 function PersonCard({ person }: { person: Person }) {
-  const { name, role, company, photo, photoPosition, tag, featured, yc } = person;
+  const { name, role, company, photo, photoPosition, tags, link, featured, yc } = person;
   return (
     <li className={featured ? "tile person featured" : "tile person"} style={place(name ?? role)}>
       {photo && <img className="face" src={photo} alt="" loading="lazy" style={{ objectPosition: photoPosition }} />}
       <div className="caption">
-        {tag && <small>{tag}</small>}
+        {tags?.map(t => <small key={t}>{t}</small>)}
         <h3>{name ?? role}</h3>
         <p>
           {yc && <img className="yc-mark" src="/yc.svg" alt="" />}
           {name ? `${role}, ${company}` : company}
         </p>
       </div>
+      {link && <a className="cover" href={link} target="_blank" rel="noopener noreferrer" aria-label={`${name}'s profile`} />}
     </li>
   );
 }
@@ -105,7 +106,10 @@ export function WhosInTheRoom() {
         .caption p { font-size: 11px; line-height: 1.5; margin: 0; color: rgba(244,243,239,0.75); }
         .featured .caption h3 { font-size: 20px; }
         .featured .caption p { font-size: 12.5px; }
-        .caption small { display: inline-block; font-size: 8.5px; font-weight: 700; color: #000; background: #f6584b; border-radius: 999px; padding: 2px 8px; margin-bottom: 7px; letter-spacing: 0.14em; text-transform: uppercase; }
+        .caption small { display: inline-block; font-size: 8.5px; font-weight: 700; color: #000; background: #f6584b; border-radius: 999px; padding: 2px 8px; margin: 0 4px 7px 0; letter-spacing: 0.14em; text-transform: uppercase; }
+        .cover { position: absolute; inset: 0; border-radius: inherit; }
+        .cover:focus-visible { outline: 3px solid #f6584b; outline-offset: -3px; }
+        .tile:focus-within { z-index: 10; }
         .yc-mark { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
         .stat, .quote { display: flex; flex-direction: column; justify-content: center; padding: 24px; }
         .stat { background: #f6584b; color: #000; border-color: #f6584b; }
