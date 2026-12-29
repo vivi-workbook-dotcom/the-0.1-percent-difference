@@ -197,7 +197,7 @@ export function Footer({ variant, hasEvents = false }: { variant: "home" | "summ
             {navLinks[variant].filter((link) => link.id !== "events" || hasEvents).map((link) => (
               <button
                 key={link.id}
-                onClick={() => navigate({ hash: link.id }, { replace: true })}
+                onClick={() => navigate(variant === "home" ? { pathname: "/", hash: link.id } : { hash: link.id }, { replace: true })}
                 style={{
                   fontFamily: "Poppins, sans-serif",
                   fontSize: 13,
