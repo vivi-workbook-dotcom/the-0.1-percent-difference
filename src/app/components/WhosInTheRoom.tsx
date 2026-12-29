@@ -18,7 +18,7 @@ const spots: Record<string, Spot> = {
   "Joe Kleinwaechter": [268, 304, 310, 380, 1.5, 3],
   "Prachi Sakhardande": [586, 424, 306, 370, 2.5, 3],
   quote: [868, 548, 318, 250, -2, 3],
-  "Saurav Basu": [46, 690, 236, 290, -2.5, 2],
+  "Saurav Basu": [46, 730, 236, 290, -2.5, 2],
   "Jennifer Herman": [318, 668, 244, 300, -1.5, 2],
   "Vijay Karthik": [602, 816, 224, 258, -2, 1],
   "Adith Narein": [870, 816, 236, 254, 2.5, 2],
