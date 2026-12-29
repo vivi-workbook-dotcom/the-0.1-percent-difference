@@ -17,7 +17,6 @@ export const people: Person[] = [
   { name: "Sanjay Mandava", role: "2x Y Combinator founder", company: "Landeed", photo: "/speaker-sanjay.png", tag: "Summit", featured: true, yc: true },
   { name: "Joe Kleinwaechter", role: "Vice President", company: "ADP", photo: "/speaker-joe.jpg", featured: true },
   { name: "Mahuya Ghosh", role: "Director, Product Line Manager", company: "Dell Technologies", photo: "/speaker-mahuya.png", photoPosition: "center 20%", tag: "Summit" },
-  { role: "VP", company: "Dell" },
   { name: "Saurav Basu", role: "Head of AI Labs", company: "ADP", photo: "/speaker-saurav.png", tag: "Summit" },
   { name: "Greg Genrich", role: "Senior Director", company: "ADP", photo: "/speaker-greg.jpg" },
   { name: "Jennifer Herman", role: "Senior Director", company: "ADP", photo: "/speaker-jennifer.jpg" },
