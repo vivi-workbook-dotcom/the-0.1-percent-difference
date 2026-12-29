@@ -16,13 +16,7 @@ export function ProductVelocity2026() {
   return (
     <>
       <AnnouncementBar />
-      <Navbar
-        offsetTop={38}
-        links={[
-          { label: "Theme", id: "theme" },
-          { label: "Highlights", id: "sessions" },
-        ]}
-      />
+      <Navbar offsetTop={38} />
       <Hero />
       <Sessions />
       <FoodPartners />

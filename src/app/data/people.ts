@@ -19,12 +19,12 @@ export const people: Person[] = [
   { name: "Sanjay Mandava", role: "2x Y Combinator founder", company: "Landeed", photo: "/speaker-sanjay.png", featured: true, yc: true, link: "https://www.ycombinator.com/founders/sanjay-mandava", tags: ["Summit"] },
   { name: "Joe Kleinwaechter", role: "Vice President", company: "ADP", photo: "/speaker-joe.jpg", featured: true, link: "https://www.linkedin.com/in/joekleinwaechter/", tags: ["Podcast"] },
   { name: "Mahuya Ghosh", role: "Director, Product Line Manager", company: "Dell Technologies", photo: "/speaker-mahuya.png", photoPosition: "center 20%", link: "https://www.linkedin.com/in/mahuyaghosh/", tags: ["Summit"] },
-  { name: "Saurav Basu", role: "Head of AI Labs", company: "ADP", photo: "/speaker-saurav.png", link: "https://www.linkedin.com/in/saurav-basu-276b4930/", tags: ["Summit"] },
+  { name: "Saurav Basu", role: "Head of AI Labs", company: "ADP", photo: "/speaker-saurav.jpg", link: "https://www.linkedin.com/in/saurav-basu-276b4930/", tags: ["Summit"] },
   { name: "Greg Genrich", role: "Senior Director", company: "ADP", photo: "/speaker-greg.jpg", featured: true, link: "https://www.linkedin.com/in/greggenrich/", tags: ["Podcast"] },
   { name: "Jennifer Herman", role: "Senior Director", company: "ADP", photo: "/speaker-jennifer.jpg", link: "https://www.linkedin.com/in/jenniferhermanux/", tags: ["Podcast"] },
   { name: "Prachi Sakhardande", role: "Principal Manager, Design & Research", company: "Microsoft", photo: "/speaker-prachi.jpg", featured: true, link: "https://www.linkedin.com/in/prachisakhardande/", tags: ["Podcast"] },
   { name: "Karthi Subbaraman", role: "Senior Director", company: "ServiceNow", photo: "/speaker-karthi.jpg", featured: true, link: "https://www.linkedin.com/in/skarthi/", tags: ["Podcast"] },
-  { name: "Vijay Karthik", role: "Senior UX Designer", company: "Google", photo: "/speaker-vijay.jpg", link: "https://www.linkedin.com/in/vijaykarthikv/", tags: ["Summit", "Podcast", "Morning Paper"] },
+  { name: "Vijay Karthik", role: "Senior UX Designer", company: "Google", photo: "/speaker-vijay.jpg", link: "https://www.linkedin.com/in/vijaykarthikv/", tags: ["Podcast"] },
   { name: "Adith Narein", role: "Design Engineer", company: "Sarvam AI", photo: "/speaker-adith.png", link: "https://www.linkedin.com/in/adithnarein/", tags: ["Summit"] },
 ];
 

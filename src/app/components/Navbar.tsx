@@ -1,25 +1,27 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Menu, X } from "lucide-react";
 import { ConferencesMenu } from "./ConferencesMenu";
 import { summits } from "../data/summits";
-
-function YouTubeIcon({ size = 28 }: { size?: number }) {
-  return <img src="/youtube.png" alt="YouTube" width={size} height={size} style={{ display: "block", objectFit: "contain" }} />;
-}
-
-const YOUTUBE_LINK = "https://youtube.com/@theproductstreet?si=-5p58v__NIiE_GE-";
+import { useHasUpcomingEvents } from "../hooks/useHasUpcomingEvents";
 
 interface NavbarProps {
-  /** Sections of the current page to link to. */
-  links: { label: string; id: string }[];
   /** Height of anything fixed above the bar (the announcement ribbon). */
   offsetTop?: number;
 }
 
-export function Navbar({ links, offsetTop = 0 }: NavbarProps) {
+export function Navbar({ offsetTop = 0 }: NavbarProps) {
   const navigate = useNavigate();
-  const goTo = (id: string) => navigate({ hash: id }, { replace: true });
+  const { pathname } = useLocation();
+  const hasEvents = useHasUpcomingEvents();
+  // The same menu on every page; each link goes to a homepage section.
+  const links = [
+    ...(hasEvents ? [{ label: "Events", id: "events" }] : []),
+    { label: "Formats", id: "formats" },
+    { label: "Community", id: "people" },
+    { label: "The Show", id: "podcast" },
+  ];
+  const goTo = (id: string) => navigate({ pathname: "/", hash: id }, { replace: pathname === "/" });
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -109,26 +111,6 @@ export function Navbar({ links, offsetTop = 0 }: NavbarProps) {
               ))}
             </div>
 
-            {/* YouTube icon CTA — no container, just the logo */}
-            <a
-              href={YOUTUBE_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-register-desktop nav-yt-cta"
-              aria-label="Subscribe on YouTube"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                textDecoration: "none",
-                transition: "transform 0.2s ease, opacity 0.2s ease",
-                opacity: 0.9,
-              }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.12)"; e.currentTarget.style.opacity = "1"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.opacity = "0.9"; }}
-            >
-              <YouTubeIcon size={28} />
-            </a>
-
             {/* Hamburger — mobile only */}
             <button
               className="nav-hamburger"
@@ -202,33 +184,6 @@ export function Navbar({ links, offsetTop = 0 }: NavbarProps) {
                 {link.label}
               </button>
             ))}
-            <a
-              href={YOUTUBE_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 10,
-                marginTop: 20,
-                textDecoration: "none",
-                color: "#fff",
-                opacity: 0.8,
-              }}
-            >
-              <YouTubeIcon size={26} />
-              <span style={{
-                fontFamily: "Poppins, sans-serif",
-                fontSize: 13,
-                fontWeight: 600,
-                color: "#f4f3ef",
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}>
-                Subscribe on YouTube
-              </span>
-            </a>
           </div>
         </div>
       </nav>
@@ -238,17 +193,10 @@ export function Navbar({ links, offsetTop = 0 }: NavbarProps) {
           .nav-links-desktop { display: flex !important; }
           .nav-hamburger { display: none !important; }
           .nav-mobile-drawer { display: none !important; }
-          .nav-register-desktop { display: inline-flex !important; }
         }
         @media (max-width: 767px) {
           .nav-links-desktop { display: none !important; }
           .nav-hamburger { display: flex !important; margin-right: 8px !important; }
-          .nav-register-desktop {
-            display: inline-flex !important;
-            font-size: 10px !important;
-            padding: 7px 12px !important;
-            letter-spacing: 0.07em !important;
-          }
         }
       `}</style>
     </>
