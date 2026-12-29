@@ -4,6 +4,7 @@ import { EcosystemHero } from "../components/EcosystemHero";
 import { UpcomingEvents } from "../components/UpcomingEvents";
 import { Formats } from "../components/Formats";
 import { WhosInTheRoom } from "../components/WhosInTheRoom";
+import { JoinTheStreet } from "../components/JoinTheStreet";
 import { Conferences } from "../components/Conferences";
 import { PastEvents } from "../components/PastEvents";
 import { PodcastStills } from "../components/PodcastSkills";
@@ -25,6 +26,7 @@ export function Home() {
       {hasEvents && <UpcomingEvents />}
       <Formats />
       <WhosInTheRoom />
+      <JoinTheStreet />
       <Conferences />
       <PastEvents />
       <PodcastStills />
