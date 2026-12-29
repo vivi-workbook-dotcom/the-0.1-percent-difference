@@ -22,12 +22,11 @@ export const people: Person[] = [
   { name: "Jennifer Herman", role: "Senior Director", company: "ADP", photo: "/speaker-jennifer.jpg" },
   { name: "Prachi Sakhardande", role: "Principal Manager, Design & Research", company: "Microsoft", photo: "/speaker-prachi.jpg" },
   { name: "Karthi Subbaraman", role: "Senior Director", company: "ServiceNow", photo: "/speaker-karthi.jpg" },
-  { name: "Vijay Karthik", role: "Senior UX Designer", company: "Google", photo: "/speaker-vijay.jpg" },
+  { name: "Vijay Karthik", role: "Senior UX Designer", company: "Google", photo: "/speaker-vijay.jpg", tag: "Morning Paper" },
   { name: "Adith Narein", role: "Design Engineer", company: "Sarvam AI", photo: "/speaker-adith.png", tag: "Summit" },
-  { role: "Design Lead", company: "Google Cloud", tag: "Morning Paper" },
 ];
 
 export const roomQuote = {
   text: "…screening takes effort and you always put that in.",
-  attribution: "Design Lead, Google Cloud",
+  attribution: "Senior UX Designer, Google",
 };
