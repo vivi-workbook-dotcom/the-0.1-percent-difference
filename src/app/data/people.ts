@@ -19,6 +19,7 @@ export const people: Person[] = [
   { name: "Mahuya Ghosh", role: "Director, Product Line Manager", company: "Dell Technologies", photo: "/speaker-mahuya.png", photoPosition: "center 20%", tag: "Summit" },
   { role: "VP", company: "Dell" },
   { name: "Saurav Basu", role: "Head of AI Labs", company: "ADP", photo: "/speaker-saurav.png", tag: "Summit" },
+  { name: "Greg Genrich", role: "Senior Director", company: "ADP", photo: "/speaker-greg.jpg" },
   { name: "Adith Narein", role: "Design Engineer", company: "Sarvam AI", photo: "/speaker-adith.png", tag: "Summit" },
   { role: "Design Lead", company: "Google Cloud", tag: "Morning Paper" },
 ];
